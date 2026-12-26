@@ -17,6 +17,7 @@ function show(){const h=location.hash.slice(1),a=all.find(x=>x.id===h)||all[0];a
 links.forEach(l=>l.hash==='#'+a.id?l.setAttribute('aria-current','page'):l.removeAttribute('aria-current'));
 const t=$('.toc div');t.innerHTML='';a.querySelectorAll('h2').forEach(x=>{const l=document.createElement('a');l.href='#'+a.id;l.textContent=x.textContent;l.onclick=v=>{v.preventDefault();x.scrollIntoView()};t.append(l)});scrollTo(0,0)}
 addEventListener('hashchange',show);show();
-function theme(t){R.dataset.theme=t;$('#th').ariaLabel=$('#th').title=t==='dark'?'Light mode':'Dark mode';try{localStorage.setItem('theme',t)}catch(e){}}
+addEventListener('keydown',k=>{const d={ArrowLeft:-1,ArrowRight:1}[k.key];if(!d||k.altKey||k.ctrlKey||k.metaKey||k.shiftKey)return;const n=all[all.findIndex(a=>a.classList.contains('on'))+d];if(n){k.preventDefault();location.hash=n.id}});
+function theme(t){R.dataset.theme=t;$('#th').textContent=t==='dark'?'Light mode':'Dark mode';try{localStorage.setItem('theme',t)}catch(e){}}
 let s;try{s=localStorage.getItem('theme')}catch(e){}theme(s==='dark'?'dark':'light');
 $('#th').onclick=()=>theme(R.dataset.theme==='dark'?'light':'dark');</script></body></html>
